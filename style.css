@@ -1,0 +1,160 @@
+/* ============================================
+   STYLE — Maze Solver (Simple Student Project)
+   ============================================ */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f0f2f5;
+    color: #333;
+    padding: 20px;
+}
+
+.wrap {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+h1 {
+    font-size: 24px;
+    margin-bottom: 4px;
+    color: #2c3e50;
+}
+
+.sub {
+    color: #7f8c8d;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+/* Toolbar */
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    padding: 12px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.tool-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.tool-group label {
+    font-size: 12px;
+    color: #7f8c8d;
+}
+
+.tool-group input[type="range"] {
+    width: 120px;
+}
+
+/* Buttons */
+.btn {
+    padding: 8px 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.15s;
+}
+
+.btn-primary {
+    background: #3498db;
+    color: #fff;
+    border-color: #2980b9;
+}
+.btn-primary:hover { background: #2980b9; }
+
+.btn-solve {
+    background: #27ae60;
+    color: #fff;
+    border-color: #1e8449;
+}
+.btn-solve:hover:not(:disabled) { background: #1e8449; }
+.btn-solve:disabled {
+    background: #95a5a6;
+    border-color: #7f8c8d;
+    cursor: not-allowed;
+}
+
+.btn-ghost {
+    background: transparent;
+    color: #7f8c8d;
+}
+.btn-ghost:hover { background: #ecf0f1; }
+
+/* Status banner */
+.banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    min-height: 28px;
+}
+
+.status {
+    font-size: 13px;
+    color: #555;
+}
+.status b { color: #2980b9; }
+
+.pill {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #ecf0f1;
+    color: #7f8c8d;
+    white-space: nowrap;
+}
+
+/* Stage (canvas area) */
+.stage {
+    background: #fff;
+    border: 2px solid #bdc3c7;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    padding: 4px;
+}
+
+canvas {
+    display: block;
+    cursor: pointer;
+}
+
+/* Legend */
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+    font-size: 12px;
+    color: #7f8c8d;
+}
+
+.leg-box {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    vertical-align: middle;
+    margin-right: 4px;
+    border: 1px solid #bdc3c7;
+}
+
+.leg-empty { background: #fff; }
+.leg-wall  { background: #2c3e50; }
+.leg-start { background: #2ecc71; }
+.leg-end   { background: #e74c3c; }
+.leg-visited { background: #85c1e9; }
+.leg-path  { background: #f1c40f; }

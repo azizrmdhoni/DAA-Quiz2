@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maze Solver - BFS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrap">
+        <h1>Maze Solver</h1>
+        <p class="sub">BFS (Breadth-First Search) Pathfinding</p>
+
+        <!-- Controls -->
+        <div class="toolbar">
+            <div class="tool-group">
+                <label>Size: <span id="gridSizeLabel">25 × 25</span></label>
+                <input type="range" id="gridSize" min="2" max="25" value="12">
+            </div>
+            <button id="btnGenerate" class="btn btn-primary">Generate</button>
+            <button id="btnSolve" class="btn btn-solve" disabled>Solve</button>
+            <button id="btnClear" class="btn btn-ghost">Clear</button>
+        </div>
+
+        <!-- Status bar -->
+        <div class="banner">
+            <span class="status" id="status">Click <b>Generate</b> to create a maze, then click to set Start and End points.</span>
+            <span class="pill" id="stats"></span>
+        </div>
+
+        <!-- Grid -->
+        <div class="stage" id="stage">
+            <canvas id="gridCanvas"></canvas>
+        </div>
+
+        <!-- Legend -->
+        <div class="legend">
+            <span><i class="leg-box leg-empty"></i> Empty</span>
+            <span><i class="leg-box leg-wall"></i> Wall</span>
+            <span><i class="leg-box leg-start"></i> Start</span>
+            <span><i class="leg-box leg-end"></i> End</span>
+            <span><i class="leg-box leg-visited"></i> Visited</span>
+            <span><i class="leg-box leg-path"></i> Path</span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 ## Members of The Group
-| Nama           | NRP        | Kelas     |
+| Name           | StudentID        | Class     |
 | ---            | ---        | ----------|
 |Ahsin Khuluqil Karim |5025241063 |     D      |
 |Naufal Daffa Alfa Zain |5025241066 |     E      |

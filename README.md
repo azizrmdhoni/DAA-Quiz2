@@ -1,4 +1,4 @@
-## Anggota Kelompok
+## Members of The Group
 | Nama           | NRP        | Kelas     |
 | ---            | ---        | ----------|
 |Ahsin Khuluqil Karim |5025241063 |     D      |

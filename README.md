@@ -7,58 +7,49 @@
 
 # Maze Solver - BFS Pathfinding
 
-## Deskripsi Project
+## Project Description
 
-Project ini merupakan aplikasi web sederhana yang kelompok kami buat untuk menerapkan salah satu algoritma yang dipelajari dalam mata kuliah, yaitu **Breadth-First Search (BFS)**. Aplikasi ini digunakan untuk membuat maze secara otomatis dan mencari jalur terpendek dari titik awal menuju titik tujuan.
+This project is a simple web application created by our group to implement one of the algorithms learned in class DAA, which is **Breadth-First Search (BFS)**. The application is used to generate a maze automatically and find the shortest path from the starting point to the destination point. Through this project, our group wants to show how BFS can be applied to a pathfinding problem. The maze is displayed as a grid, and the user can choose the start and end points directly on the maze. After that, the program runs BFS to find the best possible route. Instead of only showing the final result, this application also visualizes the searching process. This makes it easier to understand how BFS explores each cell before finally finding the path to the destination.
 
-Melalui project ini, kelompok kami ingin menunjukkan bagaimana algoritma BFS dapat digunakan dalam kasus pencarian jalur. Maze yang ditampilkan berbentuk grid, kemudian pengguna dapat menentukan titik start dan end. Setelah itu, program akan menjalankan BFS untuk mencari jalur terbaik yang bisa dilewati.
+## Algorithms Used
 
-Selain hanya menampilkan hasil akhirnya, aplikasi ini juga menampilkan proses pencarian secara visual. Dengan begitu, pengguna dapat melihat bagaimana BFS mengeksplorasi setiap cell sebelum akhirnya menemukan jalur menuju tujuan.
+In this project, our group uses two main algorithms: one algorithm to generate the maze and another algorithm to solve the maze.
 
-## Algoritma yang Digunakan
+### 1. Recursive Backtracking for Maze Generation
 
-Dalam project ini, kelompok kami menggunakan dua algoritma utama, yaitu algoritma untuk membuat maze dan algoritma untuk mencari jalur.
+To generate the maze, our group uses the **Recursive Backtracking** approach. This algorithm works by choosing a cell, then opening a path to one of its unvisited neighboring cells. If there are no more unvisited neighbors, the algorithm goes back to the previous cell and continues checking other possible paths. With this approach, the maze can be generated automatically with a random-looking pattern. After the maze is created, some additional walls are also removed so the maze does not only have one possible path. This makes the BFS searching process more interesting because there can be several possible routes to explore.
 
-### 1. Recursive Backtracking untuk Membuat Maze
+### 2. Breadth-First Search for Shortest Path Finding
 
-Untuk membuat maze, kelompok kami menggunakan pendekatan **Recursive Backtracking**. Algoritma ini bekerja dengan cara memilih cell, lalu membuka jalur ke cell tetangga yang belum dikunjungi. Jika sudah tidak ada cell tetangga yang bisa dikunjungi, maka algoritma akan kembali ke cell sebelumnya untuk mencari kemungkinan jalur lain.
+The main algorithm used to solve the maze is **Breadth-First Search (BFS)**. Our group chose BFS because it is suitable for a grid-based maze where each path has the same cost or no weight. BFS works by exploring the maze level by level from the starting point. This means the program checks the nearest cells first before moving to cells that are farther away. Because of this behavior, BFS can find the shortest path from the start point to the end point.
 
-Dengan cara ini, maze dapat terbentuk secara otomatis dan memiliki pola jalur yang cukup acak. Setelah maze selesai dibuat, beberapa dinding tambahan juga dibuka agar maze tidak hanya memiliki satu jalur saja. Hal ini membuat proses pencarian jalur menggunakan BFS menjadi lebih menarik.
+In general, the BFS process in our project works as follows:
 
-### 2. Breadth-First Search untuk Mencari Jalur Terpendek
+1. The program adds the start point into the queue.
+2. The start point is marked as visited.
+3. The program takes the first cell from the queue.
+4. The program checks all valid neighboring cells.
+5. If a neighbor has not been visited and is not a wall, it is added to the queue.
+6. Each visited cell stores its parent so the final path can be reconstructed.
+7. If the end point is found, the program rebuilds the path from the end point back to the start point.
+8. The shortest path is then displayed on the maze.
 
-Algoritma utama yang kelompok kami gunakan untuk menyelesaikan maze adalah **Breadth-First Search (BFS)**. BFS dipilih karena algoritma ini cocok digunakan pada maze berbentuk grid yang tidak memiliki bobot pada setiap jalurnya.
+## Application Features
 
-BFS bekerja dengan cara mencari secara melebar dari titik awal. Artinya, program akan mengecek cell yang paling dekat terlebih dahulu, kemudian lanjut ke cell berikutnya secara bertahap. Karena cara kerjanya seperti ini, BFS dapat menemukan jalur terpendek dari titik start ke titik end.
+The features implemented by our group in this application include:
 
-Secara umum, alur BFS pada project kami adalah sebagai berikut:
+- Automatic maze generation.
+- Maze size adjustment using a slider.
+- Start and end point selection directly on the canvas.
+- BFS execution to find the shortest path.
+- Visualization of the BFS searching process.
+- Display of the final path found by the algorithm.
+- Information display such as visited cells, path length, and processing time.
+- Clear option to reset the search result and try different start and end points.
 
-1. Program memasukkan titik start ke dalam queue.
-2. Titik start ditandai sebagai cell yang sudah dikunjungi.
-3. Program mengambil cell pertama dari queue.
-4. Program mengecek semua cell tetangga yang bisa dilewati.
-5. Jika cell tetangga belum dikunjungi dan bukan dinding, maka cell tersebut dimasukkan ke queue.
-6. Setiap cell menyimpan informasi parent agar jalur akhirnya bisa disusun kembali.
-7. Jika titik end ditemukan, program akan membentuk ulang jalur dari end menuju start.
-8. Jalur terpendek kemudian ditampilkan pada maze.
+## File Structure
 
-## Fitur Aplikasi
-
-Beberapa fitur yang kelompok kami buat pada aplikasi ini antara lain:
-
-- Generate maze secara otomatis.
-- Mengatur ukuran maze menggunakan slider.
-- Memilih titik start dan end langsung pada canvas.
-- Menjalankan algoritma BFS untuk mencari jalur terpendek.
-- Menampilkan animasi proses pencarian jalur.
-- Menampilkan hasil path yang ditemukan.
-- Menampilkan informasi seperti jumlah cell yang dikunjungi, panjang path, dan waktu proses.
-- Menghapus hasil pencarian agar pengguna dapat mencoba titik start dan end yang berbeda.
-
-## Struktur File
-
-```txt
-.
+```
 ├── index.html
 ├── style.css
 └── app.js
